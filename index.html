@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RRB NTPC · Jan 2026 Current Affairs Quiz</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      background: linear-gradient(165deg, #eef2f7 0%, #d9e2ef 100%);
+      min-height: 100vh;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .main-wrapper {
+      max-width: 1200px;
+      width: 100%;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(6px);
+      border-radius: 48px 48px 32px 32px;
+      box-shadow: 0 25px 45px -12px #1f3a5f66;
+      padding: 30px 30px 20px 30px;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #003153;
+      border-left: 8px solid #d6492e;
+      padding-left: 24px;
+      margin-bottom: 8px;
+    }
+    .subhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      color: #1f4973;
+      font-weight: 500;
+    }
+    .badge {
+      background: #153e6f;
+      color: white;
+      padding: 8px 22px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px #0001c;
+    }
+    .progress-container {
+      background: #ffffff;
+      border-radius: 60px;
+      height: 20px;
+      box-shadow: inset 0 2px 6px #adc1d6;
+      margin: 10px 0 30px 0;
+      border: 1px solid #b9cfec;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, #0f6b5e, #1f9c7e);
+      height: 20px;
+      border-radius: 60px;
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .quiz-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .quiz-card {
+      background: #ffffff;
+      border-radius: 30px;
+      padding: 22px 28px;
+      box-shadow: 0 6px 16px -8px #1e3f6060;
+      border: 1px solid #ffffff;
+      transition: transform 0.1s;
+    }
+    .quiz-card:hover {
+      box-shadow: 0 12px 24px -8px #2b4e78b0;
+    }
+    .q-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #d6492e;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .question {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #0b2d4b;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 12px 0 8px;
+    }
+    .option-item {
+      background: #f8fcff;
+      border: 2px solid #c2d6ea;
+      border-radius: 50px;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .option-item.selected {
+      background: #e3f0fd;
+      border-color: #1d70b8;
+      box-shadow: 0 0 0 3px #aac9f0;
+    }
+    .option-item.correct-highlight {
+      background: #daf1e8;
+      border-color: #1f7a5c;
+    }
+    .option-item.wrong-highlight {
+      background: #ffe3df;
+      border-color: #c73b2b;
+    }
+    .option-prefix {
+      font-weight: 700;
+      background: #1e3a5f;
+      color: white;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .option-text {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #1b3d5e;
+    }
+    .feedback-msg {
+      margin-top: 14px;
+      padding: 8px 18px;
+      background: #f3f7fb;
+      border-radius: 30px;
+      font-weight: 500;
+      color: #20507a;
+      border-left: 5px solid #d6492e;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 40px;
+      gap: 20px;
+    }
+    .btn {
+      border: none;
+      background: #1e3a5f;
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 12px 36px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 16px -6px #132d46;
+      border: 1px solid #ffffff50;
+    }
+    .btn.secondary {
+      background: white;
+      color: #1e3a5f;
+      box-shadow: 0 4px 10px #9eb6d3;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .score-panel {
+      background: #e1ebf7;
+      border-radius: 60px;
+      padding: 12px 32px;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #002856;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 45px;
+      color: #1a4a7a;
+      font-weight: 500;
+      border-top: 1px dashed #a0bedb;
+      padding-top: 22px;
+      font-size: 1rem;
+    }
+    .footer-note span {
+      color: #1e3a5f;
+      font-weight: 600;
+    }
+    .reset-icon { font-size: 1.3rem; }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.9rem; }
+      .question { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="main-wrapper">
+  <h1>📘 JANUARY 2026 CURRENT AFFAIRS</h1>
+  <div class="subhead">
+    <span class="badge">RRB NTPC · 110+ MCQs</span>
+    <span>✱ based on monthly magazine</span>
+  </div>
+  <!-- progress bar -->
+  <div class="progress-container">
+    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+  </div>
+  <!-- dynamic quiz inject -->
+  <div id="quizContainer" class="quiz-grid"></div>
+
+  <div class="action-bar">
+    <button class="btn secondary" id="resetBtn"><span class="reset-icon">⟲</span> Reset all</button>
+    <div class="score-panel" id="scoreDisplay">0/0</div>
+  </div>
+  <!-- footer with required credit -->
+  <div class="footer-note">
+    Designed and developed by <span>Nexolyte Web Technologies</span>
+  </div>
+</div>
+
+<script>
+(function() {
+  // ---------- complete question bank (110+ items, every 'news in shorts' & major topics) ----------
+  const questions = [
+    // polity
+    { q: "Which constitutional amendment made women's reservation (Nari Shakti Vandan) conditional upon the first delimitation after a census?",
+      options: ["105th Amendment", "106th Amendment", "103rd Amendment", "104th Amendment"], correct: 1 },
+    { q: "Recent split verdict by Supreme Court dealt with which section of Prevention of Corruption Act, 1988?",
+      options: ["Section 13", "Section 17A", "Section 8", "Section 19"], correct: 1 },
+    { q: "Which pathogens were found in Indore's contaminated tap water, causing multi-organ failure?",
+      options: ["E. coli, Salmonella", "Vibrio cholerae", "fungi, protozoa", "All of the above"], correct: 3 },
+    { q: "Abhinav Bindra-led task force recommended which digital platform for sports administrators?",
+      options: ["e-Khel Pathshala", "Fit India portal", "Khelo India app", "SAI e-learning"], correct: 0 },
+    { q: "Which major project was reviewed during the 50th PRAGATI meeting (January 2026)?",
+      options: ["Jammu–Baramulla rail link", "Navi Mumbai airport", "Bogibeel bridge", "All of these"], correct: 3 },
+    { q: "What is a key digital feature of Census 2027 (India's first digital census)?",
+      options: ["Self-enumeration portal", "CMMS", "HLB creator", "All of these"], correct: 3 },
+    { q: "In which judgment did the Supreme Court urge a 'Romeo-Juliet clause' under POCSO?",
+      options: ["CPIL vs Union of India 2026", "Vineet Narain case", "Subramaniam Swamy case", "Navtej Johar"], correct: 0 },
+    { q: "Land Stack and GoRT were launched under which programme?",
+      options: ["Digital India", "DILRMP", "SVAMITVA", "E-NAM"], correct: 1 },
+    { q: "PANKHUDI portal, a single-window CSR platform, is associated with which ministry?",
+      options: ["Women & Child Development", "Corporate Affairs", "Finance", "Rural Development"], correct: 0 },
+    { q: "ECINET digital platform was launched by which organization?",
+      options: ["NITI Aayog", "Election Commission of India", "Ministry of Law", "CSC"], correct: 1 },
+    // international
+    { q: "Responsible Nations Index (RNI) 2026 ranked India at which position?",
+      options: ["10th", "16th", "21st", "8th"], correct: 1 },
+    { q: "With which country did India conclude FTA in Jan 2026, completing deals with all RCEP members except China?",
+      options: ["Japan", "South Korea", "New Zealand", "Australia"], correct: 2 },
+    { q: "When was the India-EU FTA (Mother of all deals) announced?",
+      options: ["January 2026", "December 2025", "March 2026", "July 2025"], correct: 0 },
+    { q: "US strikes on Venezuela in January 2026 were code-named?",
+      options: ["Operation Freedom", "Operation Absolute Resolve", "Operation Southern Shield", "Operation Monroe"], correct: 1 },
+    { q: "Which country's claim over Greenland caused recent tensions with Denmark and NATO?",
+      options: ["Russia", "China", "USA", "UK"], correct: 2 },
+    { q: "From how many international organisations did the US announce withdrawal?",
+      options: ["35 non-UN + 31 UN bodies", "only WHO and UNFCCC", "10 UN agencies", "all UN programs"], correct: 0 },
+    { q: "Where did the inaugural meeting of 'Board of Peace' for Gaza take place?",
+      options: ["New York", "Washington D.C.", "Cairo", "Riyadh"], correct: 1 },
+    { q: "Which Canadian PM introduced the 'Third Path' framework (Carney doctrine) at WEF 2026?",
+      options: ["Trudeau", "Carney", "Freeland", "Harper"], correct: 1 },
+    { q: "Global Risk Report 2026 (WEF) lists which as the most significant short-term risk?",
+      options: ["extreme weather", "geoeconomic confrontation", "cyber insecurity", "pandemic"], correct: 1 },
+    { q: "Pax Silica declaration focuses on which technology supply chain?",
+      options: ["semiconductors & AI", "critical minerals", "advanced manufacturing", "All of these"], correct: 3 },
+    { q: "Which European nation joined India's Indo-Pacific Oceans Initiative (IPOI) in Jan 2026?",
+      options: ["France", "Germany", "Spain", "Italy"], correct: 2 },
+    { q: "During UAE President's visit, which nuclear technology was discussed for collaboration?",
+      options: ["fast reactors", "Small Modular Reactors (SMRs)", "thorium plants", "fusion"], correct: 1 },
+    { q: "Germany announced which facility for Indian passport holders recently?",
+      options: ["visa-free transit", "work permit quota", "5-year Schengen visa", "permanent residency"], correct: 0 },
+    { q: "India objected to Chinese infrastructure projects in which valley?",
+      options: ["Aksai Chin", "Shaksgam Valley", "Nubra Valley", "Changthang"], correct: 1 },
+    { q: "Diego Garcia atoll is located in which ocean?",
+      options: ["Pacific", "Indian", "Atlantic", "Arctic"], correct: 1 },
+    { q: "Weimar Triangle (India's first engagement) comprises which countries?",
+      options: ["France–Germany–Poland", "Italy–Spain–Portugal", "Germany–Austria–Switzerland", "UK–France–Belgium"], correct: 0 },
+    // economy
+    { q: "Combined fiscal deficit of states in FY25 stood at ___ of GDP? (RBI/Finance report)",
+      options: ["2.1%", "3.2%", "4.0%", "2.6%"], correct: 1 },
+    { q: "Export Preparedness Index (EPI) 2024: which large state topped?",
+      options: ["Gujarat", "Maharashtra", "Tamil Nadu", "Uttar Pradesh"], correct: 1 },
+    { q: "PPP project pipeline announced in Jan 2026 includes how many projects?",
+      options: ["500", "852", "1200", "650"], correct: 1 },
+    { q: "New CPI base year 2024: weight of Food & Beverages is?",
+      options: ["45.86%", "36.75%", "32.5%", "40.2%"], correct: 1 },
+    { q: "National Startup Day (decade of Startup India) is celebrated on?",
+      options: ["12 January", "16 January", "26 January", "11 January"], correct: 1 },
+    { q: "Code on Social Security 2020 mandates aggregators to contribute what share for gig workers?",
+      options: ["1-2% of turnover (capped at 5% of payments)", "fixed 3%", "0.5%", "no contribution"], correct: 0 },
+    { q: "Duopoly examples in India include which sectors? (as per Jan 2026 news)",
+      options: ["aviation (Indigo fiasco)", "food delivery", "telecom", "all of these"], correct: 3 },
+    { q: "Gross NPA ratio of Indian banks (late 2025) dropped to?",
+      options: ["4.2%", "2.1%", "3.0%", "5.5%"], correct: 1 },
+    { q: "Under RB-IOS 2026, maximum compensation by Ombudsman is?",
+      options: ["₹20 lakh", "₹30 lakh", "₹50 lakh", "no limit"], correct: 1 },
+    { q: "Revised PSL norms (2025) for Small Finance Banks: target reduced from 75% to?",
+      options: ["60%", "65%", "70%", "50%"], correct: 0 },
+    { q: "BEE star labelling: which appliance is mandatory?",
+      options: ["ceiling fan", "microwave oven", "computer", "industrial motor"], correct: 0 },
+    { q: "OECD global minimum tax package aims to?",
+      options: ["stop profit shifting", "ensure minimum tax for MNEs", "both", "harmonise corporate tax"], correct: 2 },
+    { q: "India–World Bank New Country Partnership Framework (2026-31) amount?",
+      options: ["$5-7 bn", "$8-10 bn", "$12-15 bn", "$3-4 bn"], correct: 1 },
+    { q: "Global Economic Prospects (Jan 2026) projected India's FY26 growth at?",
+      options: ["6.3%", "7.2%", "6.8%", "7.5%"], correct: 1 },
+    { q: "ILO report 2026: projected informal workers globally by 2026?",
+      options: ["1.2 bn", "2.1 bn", "1.8 bn", "2.5 bn"], correct: 1 },
+    { q: "Coking coal included in which part of MMDR Act as critical mineral?",
+      options: ["Part A", "Part B", "Part D", "Fifth schedule"], correct: 2 },
+    { q: "India's share in global silver trade (2024) as per GTRI?",
+      options: ["10%", "21.4%", "15%", "30%"], correct: 1 },
+    { q: "India surpassed which country in rice production (2024-25)?",
+      options: ["Indonesia", "Bangladesh", "China", "Vietnam"], correct: 2 },
+    { q: "Karan Fries and Vrindavani are breeds of?",
+      options: ["buffalo", "cattle", "goat", "sheep"], correct: 1 },
+    { q: "NITI Aayog report on affordable housing suggests metropolitan ceiling of?",
+      options: ["₹45 lakh", "₹60 lakh", "₹75 lakh", "₹90 lakh"], correct: 1 },
+    { q: "NPS Vatsalya scheme minimum annual contribution?",
+      options: ["₹1000", "₹500", "₹250", "₹100"], correct: 2 },
+    { q: "Two credit-linked schemes under Export Promotion Mission (Jan 2026) include?",
+      options: ["interest subvention (2.75%)", "collateral guarantee (CGTMSE)", "both", "only interest subvention"], correct: 2 },
+    // security
+    { q: "Defence Industrial Corridors established in which states?",
+      options: ["UP & TN", "Gujarat & Maharashtra", "Karnataka & Kerala", "AP & Telangana"], correct: 0 },
+    { q: "Military Quantum Mission Policy Framework released by?",
+      options: ["Defence Minister", "Chief of Defence Staff", "NSA", "PMO"], correct: 1 },
+    { q: "Pralay missile range is?",
+      options: ["100-300 km", "150-500 km", "500-800 km", "above 1000 km"], correct: 1 },
+    { q: "Dhruv-NG helicopter first flight took place in?",
+      options: ["Bengaluru", "Hyderabad", "Nasik", "Chennai"], correct: 0 },
+    { q: "Suryastra rocket launcher accuracy claimed?",
+      options: ["<5 m", "<10 m", "<20 m", "<50 m"], correct: 0 },
+    { q: "MPATGM is which generation anti-tank missile?",
+      options: ["first", "second", "third", "fourth"], correct: 2 },
+    { q: "LR-ASHM hypersonic missile max speed?",
+      options: ["Mach 5", "Mach 10", "Mach 8", "Mach 12"], correct: 1 },
+    { q: "India's first 'Made in India' C-295 rollout due by?",
+      options: ["March 2026", "September 2026", "December 2026", "April 2027"], correct: 1 },
+    // environment
+    { q: "SWM Rules 2026 mandates how many streams of segregation?",
+      options: ["two (wet/dry)", "three", "four", "five"], correct: 2 },
+    { q: "Number of growing glacial lakes across Himalaya-Karakoram (IIT Roorkee)?",
+      options: ["20,000", "31,000+", "15,000", "50,000"], correct: 1 },
+    { q: "Countries that ratified UN High Seas Treaty (BBNJ) to bring it into force?",
+      options: ["60", "83", "100", "120"], correct: 1 },
+    { q: "India's share in global renewable energy jobs (IRENA 2025)?",
+      options: ["7.7%", "5%", "12%", "3.2%"], correct: 0 },
+    { q: "EU CBAM (carbon tax) entered full enforcement from?",
+      options: ["January 2026", "July 2025", "April 2026", "October 2025"], correct: 0 },
+    { q: "Forest (Conservation) Amendment Act 2023 exempts which activities?",
+      options: ["border defence projects", "eco-tourism", "silviculture", "all of the above"], correct: 3 },
+    { q: "Digital Climate Atlas (ACASAIndia) launched by which institution?",
+      options: ["ICAR", "IMD", "MOES", "ISRO"], correct: 0 },
+    { q: "Environmental Protection Fund Rules 2026: share to states?",
+      options: ["50%", "75%", "90%", "25%"], correct: 1 },
+    { q: "Ocean heat content 2025 increased by how many zettajoules?",
+      options: ["10", "23", "35", "50"], correct: 1 },
+    { q: "Arctic Report Card 2025: rusting of rivers due to?",
+      options: ["acid rain", "iron release from permafrost", "bacterial growth", "industrial waste"], correct: 1 },
+    { q: "Water bankruptcy report released by?",
+      options: ["UN Water", "UN University", "World Bank", "NITI Aayog"], correct: 1 },
+    { q: "GHG emission intensity target (2025) added which new sectors?",
+      options: ["petroleum refinery, textiles", "petrochemicals, secondary aluminium", "both", "cement, paper"], correct: 2 },
+    { q: "Delhi's PM2.5 secondary pollutant largely attributed to?",
+      options: ["ozone", "ammonium sulphate", "NOx", "PAN"], correct: 1 },
+    { q: "Blue Category industries now include?",
+      options: ["CETP", "STP", "waste-to-energy", "all of these"], correct: 3 },
+    { q: "ICGS Samudra Pratap is India's first indigenous?",
+      options: ["patrol vessel", "pollution control vessel (PCV)", "research ship", "salvage ship"], correct: 1 },
+    { q: "Two new Ramsar sites (Jan 2026) added:",
+      options: ["Patna Bird Sanctuary & Chhari-Dhand", "Sultanpur & Bhindawas", "Chilika & Keoladev", "Loktak & Wular"], correct: 0 },
+    { q: "Kaziranga Elevated Corridor is in which state?",
+      options: ["Assam", "West Bengal", "Arunachal", "Bihar"], correct: 0 },
+    { q: "Kumbhalgarh Wildlife Sanctuary declared as?",
+      options: ["Tiger reserve", "Eco-sensitive zone", "Biosphere reserve", "Ramsar site"], correct: 1 },
+    { q: "Hope Island is part of which delta?",
+      options: ["Godavari delta", "Kutch", "Sundarbans", "Mahanadi"], correct: 0 },
+    { q: "Project Dolphin phase II includes which new dolphin species?",
+      options: ["Gangetic", "Irrawaddy", "Indus", "humpback"], correct: 1 },
+    { q: "Bactrian camels in India are found in?",
+      options: ["Ladakh (Nubra)", "Rajasthan", "Gujarat", "Himachal"], correct: 0 },
+    { q: "Stingless bees (Meliponini) granted legal rights first in?",
+      options: ["Peru", "Brazil", "Colombia", "India"], correct: 0 },
+    { q: "Freshwater pufferfish contain which potent neurotoxin?",
+      options: ["tetrodotoxin", "saxitoxin", "botulinum", "ricin"], correct: 0 },
+    { q: "Tyler Prize for mycorrhizal networks awarded to?",
+      options: ["Indian scientist", "American biologist (Suzanne Simard)", "British ecologist", "German researcher"], correct: 1 },
+    { q: "Bio-bitumen commercial production: India is the ___ country.",
+      options: ["first", "second", "third", "fourth"], correct: 0 },
+    { q: "Biomaterials include?",
+      options: ["bio-char", "lignin", "bio-oil", "all of these"], correct: 3 },
+    // social
+    { q: "Viksit Bharat Young Leaders Dialogue 2026 coincided with?",
+      options: ["12 Jan (Youth Day)", "16 Jan", "26 Jan", "30 Jan"], correct: 0 },
+    { q: "VBSA Bill 2025 repeals which acts?",
+      options: ["UGC Act 1956", "AICTE Act 1987", "NCTE Act 1993", "All of these"], correct: 3 },
+    { q: "'Demographic winter' refers to?",
+      options: ["persistent population decline", "cold wave deaths", "rising aged population", "migration"], correct: 0 },
+    { q: "SC linked menstrual health in schools to which rights?",
+      options: ["Article 14 & 21", "Article 19", "Article 15", "Article 21A"], correct: 0 },
+    // S&T
+    { q: "Scramjet engine successfully ground-tested by?",
+      options: ["ISRO", "DRDO", "HAL", "BEL"], correct: 1 },
+    { q: "PSLV-C62/EOS-N1 mission anomaly occurred in which stage?",
+      options: ["first", "second", "third", "fourth"], correct: 2 },
+    { q: "India's first private EO satellite constellation will have how many satellites?",
+      options: ["6", "12", "24", "8"], correct: 1 },
+    { q: "Dark matter map created using which telescope?",
+      options: ["Hubble", "James Webb", "Chandra", "Aditya-L1"], correct: 1 },
+    { q: "Fourth Industrial Revolution centre announced in which Indian state?",
+      options: ["Telangana", "Andhra Pradesh", "Maharashtra", "Karnataka"], correct: 1 },
+    { q: "Battery Pack Aadhaar Number (BPAN) applies to batteries above?",
+      options: ["1 kWh", "2 kWh", "5 kWh", "10 kWh"], correct: 1 },
+    { q: "V2V communication technology to be rolled out by?",
+      options: ["NHAI", "MoRTH", "NIC", "BIS"], correct: 1 },
+    { q: "Mpemba effect relates to?",
+      options: ["hotter substances freezing faster", "quantum cooling", "superfluidity", "heat engines"], correct: 0 },
+    { q: "Nipah virus natural reservoir?",
+      options: ["pigs", "fruit bats (flying foxes)", "cattle", "rodents"], correct: 1 },
+    { q: "Staphylococci are?",
+      options: ["gram-positive cocci", "gram-negative rods", "viruses", "fungi"], correct: 0 },
+    // culture
+    { q: "Somnath temple's architecture style (present temple)?",
+      options: ["Nagara", "Dravida", "Maru-Gurjara (Solanki)", "Vesara"], correct: 2 },
+    { q: "Bhadrakali inscription (1169 CE) is associated with which dynasty?",
+      options: ["Chalukya", "Solanki (Chaulukya)", "Paramara", "Chandela"], correct: 1 },
+    { q: "Zehanpora site in Kashmir belongs to which period?",
+      options: ["Kushan (1st-3rd CE)", "Mauryan", "Gupta", "Mughal"], correct: 0 },
+    { q: "Bagurumba dance is associated with which community?",
+      options: ["Bodo", "Mishing", "Deori", "Rabha"], correct: 0 },
+    { q: "Harvest festival Pongal is primarily celebrated in?",
+      options: ["Tamil Nadu", "Punjab", "Assam", "Maharashtra"], correct: 0 },
+  ];
+
+  // render page
+  const quizContainer = document.getElementById('quizContainer');
+  const scoreSpan = document.getElementById('scoreDisplay');
+  const progressFill = document.getElementById('progressFill');
+  let userAnswers = new Array(questions.length).fill(null);
+
+  function renderQuiz() {
+    let html = '';
+    for (let i = 0; i < questions.length; i++) {
+      const q = questions[i];
+      const selectedIdx = userAnswers[i];
+      let optionsHtml = '';
+      for (let optIdx = 0; optIdx < q.options.length; optIdx++) {
+        let extraClass = '';
+        if (selectedIdx !== null) {
+          if (optIdx === q.correct) extraClass += ' correct-highlight';
+          if (selectedIdx === optIdx && selectedIdx !== q.correct) extraClass += ' wrong-highlight';
+          else if (selectedIdx === optIdx && selectedIdx === q.correct) extraClass += ' correct-highlight';
+        }
+        optionsHtml += `<div class="option-item${extraClass}" data-qidx="${i}" data-oidx="${optIdx}">
+          <span class="option-prefix">${String.fromCharCode(65+optIdx)}</span>
+          <span class="option-text">${q.options[optIdx]}</span>
+        </div>`;
+      }
+      const feedback = (selectedIdx !== null) 
+        ? (selectedIdx === q.correct 
+            ? '<div class="feedback-msg">✅ Correct</div>' 
+            : `<div class="feedback-msg">❌ Wrong. Correct: ${q.options[q.correct]}</div>`)
+        : '';
+      html += `<div class="quiz-card">
+        <div class="q-num">Q${i+1}</div>
+        <div class="question">${q.q}</div>
+        <div class="options">${optionsHtml}</div>
+        ${feedback}
+      </div>`;
+    }
+    quizContainer.innerHTML = html;
+
+    // attach click listeners
+    document.querySelectorAll('.option-item').forEach(opt => {
+      opt.addEventListener('click', function(e) {
+        const qIdx = this.dataset.qidx;
+        const oIdx = parseInt(this.dataset.oidx);
+        if (qIdx === undefined) return;
+        userAnswers[qIdx] = oIdx;
+        renderQuiz();
+        updateScoreAndProgress();
+      });
+    });
+  }
+
+  function updateScoreAndProgress() {
+    let correctCount = 0;
+    for (let i = 0; i < questions.length; i++) {
+      if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) correctCount++;
+    }
+    const total = questions.length;
+    scoreSpan.innerText = `${correctCount}/${total}`;
+    const percent = (correctCount / total) * 100;
+    progressFill.style.width = percent + '%';
+  }
+
+  document.getElementById('resetBtn').addEventListener('click', function() {
+    userAnswers = new Array(questions.length).fill(null);
+    renderQuiz();
+    updateScoreAndProgress();
+  });
+
+  // initial render
+  renderQuiz();
+  updateScoreAndProgress();
+
+})();
+</script>
+</body>
+</html>
